@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="dist/output.css" rel="stylesheet">
+  <title>GameStore - All Games Catalog</title>
+</head>
+<body class="bg-gaming-dark text-white font-gaming antialiased relative flex flex-col min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-gaming-card/80 backdrop-blur-md border-b border-gaming-neon/20 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center space-x-2">
+          <div class="w-10 h-10 bg-gaming-neon rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(0,208,255,0.5)]">
+            <span class="text-black font-black text-xl">GS</span>
+          </div>
+          <span class="text-2xl font-black tracking-tighter uppercase italic">Game<span class="text-gaming-neon">Store</span></span>
+        </a>
+        <div class="hidden md:flex space-x-8 font-semibold tracking-wide">
+          <a href="index.html" class="text-gray-400 hover:text-white transition">Store</a>
+          <a href="library.html" class="text-gray-400 hover:text-white transition">Library</a>
+          <a href="community.html" class="text-gray-400 hover:text-white transition">Community</a>
+        </div>
+        <div class="flex items-center space-x-6">
+          <div class="bg-black/50 border border-gray-700 rounded-full px-4 py-1.5 flex items-center space-x-3">
+            <span id="navBalance" class="text-trading-green font-bold text-sm tracking-tight">$150.00</span>
+          </div>
+          <div class="flex items-center space-x-3 border-l border-gray-800 pl-6">
+            <span class="hidden sm:block font-bold text-sm italic">Aditya S.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search & Filter Header -->
+  <section class="pt-12 pb-8 bg-gradient-to-b from-gaming-card/50 to-transparent">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div>
+          <h1 class="text-5xl font-black uppercase tracking-tighter italic mb-4">Explore <span class="text-gaming-neon">Catalog</span></h1>
+          <div id="filterButtons" class="flex flex-wrap gap-3">
+            <button onclick="filterGames('All')" class="category-btn active bg-gaming-neon text-black px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all">All</button>
+            <button onclick="filterGames('Action')" class="category-btn bg-white/5 hover:bg-white/10 px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all">Action</button>
+            <button onclick="filterGames('Strategy')" class="category-btn bg-white/5 hover:bg-white/10 px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all">Strategy</button>
+            <button onclick="filterGames('Simulator')" class="category-btn bg-white/5 hover:bg-white/10 px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all">Simulator</button>
+            <button onclick="filterGames('RPG')" class="category-btn bg-white/5 hover:bg-white/10 px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all">RPG</button>
+          </div>
+        </div>
+        
+        <div class="relative w-full md:w-80 group">
+          <input type="text" id="gameSearch" placeholder="Search by title..." 
+                 class="w-full bg-black/40 border border-white/10 rounded-2xl px-6 py-4 text-sm focus:outline-none focus:border-gaming-neon focus:ring-1 focus:ring-gaming-neon/30 transition-all placeholder:text-gray-600">
+          <div class="absolute right-4 top-4 text-gray-600 group-focus-within:text-gaming-neon transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Grid -->
+  <main class="flex-grow max-w-7xl mx-auto px-4 py-12 w-full">
+    <div id="gameGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 transition-all duration-500">
+      <!-- Games will be injected here by JS -->
+    </div>
+    
+    <!-- No Results State -->
+    <div id="noResults" class="hidden text-center py-20">
+      <div class="inline-block p-6 bg-gaming-card rounded-3xl border border-white/5">
+        <p class="text-gray-500 font-bold italic uppercase tracking-widest">No games found matching your criteria</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gaming-card border-t border-white/5 py-10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-[10px] text-gray-600 uppercase font-bold tracking-widest">&copy; 2026 GameStore - Developed by Aditya S.</p>
+      <div class="flex space-x-6 italic text-[10px] text-gray-500 font-bold uppercase tracking-tighter">
+        <span>UNESA Vokasi</span>
+        <span>Manajemen Informatika</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Database Game (Minimal 20)
+    const games = [
+      { id: 1, name: "Cyber Vanguard", genre: "Action", price: 59.99, img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400" },
+      { id: 2, name: "Forex Master Pro", genre: "Simulator", price: 19.99, img: "https://images.unsplash.com/photo-1642790106117-e829e14a795f?q=80&w=400" },
+      { id: 3, name: "Neon Blitz", genre: "Strategy", price: 29.99, img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=400" },
+      { id: 4, name: "Alpha Strike", genre: "Action", price: 39.99, img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=400" },
+      { id: 5, name: "XAUUSD Trader", genre: "Simulator", price: 49.99, img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=400" },
+      { id: 6, name: "Frostmart Manager", genre: "Strategy", price: 14.99, img: "https://images.unsplash.com/photo-1555680202-c86f0e12f086?q=80&w=400" },
+      { id: 7, name: "Code Breaker", genre: "Strategy", price: 9.99, img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=400" },
+      { id: 8, name: "Velocity Racer", genre: "Action", price: 34.99, img: "https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=400" },
+      { id: 9, name: "Galactic Empire", genre: "Strategy", price: 44.99, img: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=400" },
+      { id: 10, name: "Shadow Assassin", genre: "Action", price: 54.99, img: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?q=80&w=400" },
+      { id: 11, name: "UI/UX Designer Sim", genre: "Simulator", price: 19.99, img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=400" },
+      { id: 12, name: "UNESA Campus Life", genre: "RPG", price: 24.99, img: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=400" },
+      { id: 13, name: "Zombie Survival", genre: "Action", price: 29.99, img: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?q=80&w=400" },
+      { id: 14, name: "Mech Warrior", genre: "Action", price: 69.99, img: "https://images.unsplash.com/photo-1589254065878-42c9da997008?q=80&w=400" },
+      { id: 15, name: "Dragon Legend", genre: "RPG", price: 59.99, img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=400" },
+      { id: 16, name: "Space Explorer", genre: "RPG", price: 39.99, img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=400" },
+      { id: 17, name: "Retro Arcade", genre: "Simulator", price: 4.99, img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400" },
+      { id: 18, name: "Crypto Miner Sim", genre: "Simulator", price: 14.99, img: "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=400" },
+      { id: 19, name: "Kamen Rider Duel", genre: "Action", price: 49.99, img: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=400" },
+      { id: 20, name: "Robot Builder v86", genre: "Simulator", price: 29.99, img: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=400" }
+    ];
+
+    let currentFilter = 'All';
+    let searchQuery = '';
+
+    function renderGames() {
+      const grid = document.getElementById('gameGrid');
+      const noResults = document.getElementById('noResults');
+      
+      const filtered = games.filter(game => {
+        const matchesFilter = currentFilter === 'All' || game.genre.includes(currentFilter);
+        const matchesSearch = game.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+      } else {
+        noResults.classList.add('hidden');
+        grid.innerHTML = filtered.map(game => `
+          <div class="group bg-gaming-card border border-white/5 rounded-2xl overflow-hidden hover:border-gaming-neon/50 transition-all duration-500 flex flex-col h-full hover:-translate-y-2">
+            <div class="relative h-40 overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-t from-gaming-card to-transparent z-10 opacity-60"></div>
+              <img src="${game.img}" alt="${game.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+              <span class="absolute top-3 right-3 z-20 bg-black/60 backdrop-blur-md text-gaming-neon text-[8px] font-black px-2 py-1 rounded-lg uppercase tracking-tighter border border-gaming-neon/30">
+                ${game.genre}
+              </span>
+            </div>
+            <div class="p-5 flex flex-col flex-grow">
+              <h3 class="text-sm font-bold group-hover:text-gaming-neon transition-colors leading-tight mb-4">${game.name}</h3>
+              <div class="mt-auto flex items-center justify-between">
+                <span class="text-lg font-black text-white italic tracking-tighter">$${game.price}</span>
+                <button class="bg-white/5 hover:bg-gaming-neon hover:text-black p-2.5 rounded-xl transition-all shadow-lg border border-white/5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function filterGames(category) {
+      currentFilter = category;
+      // Update UI active state
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-gaming-neon', 'text-black');
+        btn.classList.add('bg-white/5', 'text-white');
+        if (btn.innerText === category) {
+          btn.classList.add('active', 'bg-gaming-neon', 'text-black');
+          btn.classList.remove('bg-white/5', 'text-white');
+        }
+      });
+      renderGames();
+    }
+
+    document.getElementById('gameSearch').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderGames();
+    });
+
+    // Initial Load
+    renderGames();
+  </script>
+
+  <style>
+    .category-btn.active {
+      box-shadow: 0 0 15px rgba(0, 208, 255, 0.4);
+    }
+  </style>
+</body>
+</html>

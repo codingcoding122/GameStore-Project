@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="dist/output.css" rel="stylesheet">
+  <title>GameStore - Level Up Your Gear</title>
+</head>
+<body class="bg-gaming-dark text-white font-gaming antialiased relative">
+
+  <!-- Success Notification (Toast) -->
+  <div id="successToast" class="fixed top-24 right-6 z-[110] transform translate-x-[150%] transition-transform duration-500">
+    <div class="bg-gaming-card border-l-4 border-trading-green p-4 rounded-xl shadow-2xl flex items-center space-x-4 min-w-[300px]">
+      <div class="bg-trading-green/20 p-2 rounded-lg">
+        <svg class="w-6 h-6 text-trading-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </div>
+      <div>
+        <h4 class="font-black text-xs uppercase tracking-widest text-white">Transaction Success</h4>
+        <p class="text-[10px] text-gray-400">Saldo USD kamu berhasil dipotong.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="bg-gaming-card/80 backdrop-blur-md border-b border-gaming-neon/20 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <div class="flex items-center space-x-2">
+          <div class="w-10 h-10 bg-gaming-neon rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(0,208,255,0.5)]">
+            <span class="text-black font-black text-xl">GS</span>
+          </div>
+          <span class="text-2xl font-black tracking-tighter uppercase italic">Game<span class="text-gaming-neon">Store</span></span>
+        </div>
+
+        <!-- Menu Navigasi -->
+        <div class="hidden md:flex space-x-8 font-semibold tracking-wide">
+          <a href="#" class="text-gaming-neon border-b-2 border-gaming-neon pb-1">Store</a>
+          <a href="library.html" class="text-gray-400 hover:text-white transition">Library</a>
+          <a href="community.html" class="text-gray-400 hover:text-white transition">Community</a>
+        </div>
+
+        <!-- Wallet & Profile -->
+        <div class="flex items-center space-x-6">
+          <div class="bg-black/50 border border-gray-700 rounded-full px-4 py-1.5 flex items-center space-x-3">
+            <div class="flex flex-col items-end">
+              <span class="text-[10px] text-gray-500 leading-none uppercase font-bold">Balance</span>
+              <span class="text-trading-green font-bold text-sm tracking-tight">$150.00</span>
+            </div>
+            <div class="bg-trading-green/20 p-1 rounded-full">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-trading-green" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-60H6" />
+              </svg>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3 border-l border-gray-800 pl-6">
+            <span class="hidden sm:block font-bold text-sm">Aditya S.</span>
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-gaming-neon to-purple-600 p-0.5">
+              <div class="w-full h-full rounded-full bg-gaming-dark flex items-center justify-center overflow-hidden">
+                <span class="text-xs font-bold">AS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-16 pb-32 bg-[url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1920')] bg-cover bg-center">
+    <div class="absolute inset-0 bg-gaming-dark/85 backdrop-blur-[2px] z-0"></div>
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+      <div class="text-center">
+        <h2 class="text-gaming-neon font-black uppercase tracking-widest text-sm mb-4 italic">Limited Edition Release</h2>
+        <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-6 leading-none uppercase">
+          LEVEL UP YOUR <br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-gaming-neon to-purple-500">GAMEPLAY</span>
+        </h1>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+          Dapatkan akses eksklusif ke koleksi game AAA terbaru dan item langka. Kelola saldo 
+          <span class="text-trading-green font-bold">$150.00</span> dengan bijak melalui sistem satu arah kami.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button onclick="scrollToCatalog()" class="bg-gaming-neon text-black font-black px-10 py-4 rounded-xl shadow-[0_0_30px_rgba(0,208,255,0.4)] hover:scale-105 transition-transform uppercase tracking-tight min-w-[200px]">
+            Start Shopping
+          </button>
+          <a href="admin.html" class="bg-white/5 border border-white/10 px-10 py-4 rounded-xl hover:bg-white/10 transition-colors font-bold uppercase tracking-tight text-center min-w-[200px]">
+            View Roadmap
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game Catalog Grid -->
+  <section id="catalog" class="max-w-7xl mx-auto px-4 py-20">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-12 gap-6">
+      <div>
+        <h2 class="text-3xl font-black uppercase tracking-tighter italic">Top <span class="text-gaming-neon">Trending</span></h2>
+        <p class="text-gray-500 text-sm">Koleksi pilihan terbaik untuk minggu ini.</p>
+      </div>
+      
+      <!-- Premium Action Button dengan Efek Pulse & Gradient -->
+      <a href="all-games.html" class="relative group inline-block">
+        <!-- Lapisan Glow di Belakang -->
+        <div class="absolute -inset-0.5 bg-gradient-to-r from-gaming-neon to-purple-600 rounded-2xl blur opacity-30 group-hover:opacity-100 group-hover:inset-[-2px] transition-all duration-500 animate-pulse"></div>
+        
+        <!-- Wadah Utama Tombol -->
+        <div class="relative flex items-center gap-3 bg-gaming-dark border border-white/10 px-6 py-3 rounded-2xl leading-none transition-all duration-300 group-hover:border-transparent group-hover:bg-gaming-dark/80">
+          <span class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 group-hover:text-gaming-neon transition-colors">
+            View All Games
+          </span>
+          <div class="bg-white/5 p-1.5 rounded-lg group-hover:bg-gaming-neon transition-all duration-300">
+            <svg class="w-4 h-4 text-gray-500 group-hover:text-black transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Card 1 -->
+      <div class="group bg-gaming-card border border-white/5 rounded-2xl overflow-hidden hover:border-gaming-neon/50 transition-all duration-300">
+        <div class="relative h-48 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-t from-gaming-card to-transparent z-10"></div>
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=500" alt="Cyber Vanguard" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <span class="absolute top-4 left-4 z-20 bg-gaming-neon text-black text-[10px] font-black px-2 py-1 rounded uppercase tracking-widest">New</span>
+        </div>
+        <div class="p-6 relative z-20">
+          <span class="text-xs text-gray-500 font-bold uppercase">Action / RPG</span>
+          <h3 class="text-xl font-bold mt-1 group-hover:text-gaming-neon transition-colors">Cyber Vanguard</h3>
+          <div class="flex items-center justify-between mt-6">
+            <div class="flex flex-col">
+              <span class="text-[10px] text-gray-500 uppercase font-bold leading-none">Price</span>
+              <span class="text-lg font-black text-white italic">$59.99</span>
+            </div>
+            <button onclick="openModal('$59.99')" class="bg-white/10 hover:bg-gaming-neon hover:text-black p-3 rounded-xl transition-all shadow-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="group bg-gaming-card border border-white/5 rounded-2xl overflow-hidden hover:border-gaming-neon/50 transition-all duration-300">
+        <div class="relative h-48 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-t from-gaming-card to-transparent z-10"></div>
+          <img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?q=80&w=500" alt="Forex Master Pro" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+        </div>
+        <div class="p-6 relative z-20">
+          <span class="text-xs text-gray-500 font-bold uppercase">Simulator</span>
+          <h3 class="text-xl font-bold mt-1 group-hover:text-gaming-neon transition-colors">Forex Master Pro</h3>
+          <div class="flex items-center justify-between mt-6">
+            <div class="flex flex-col">
+              <span class="text-[10px] text-gray-500 uppercase font-bold leading-none">Price</span>
+              <span class="text-lg font-black text-white italic">$19.99</span>
+            </div>
+            <button onclick="openModal('$19.99')" class="bg-white/10 hover:bg-gaming-neon hover:text-black p-3 rounded-xl transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="group bg-gaming-card border border-white/5 rounded-2xl overflow-hidden hover:border-gaming-neon/50 transition-all duration-300">
+        <div class="relative h-48 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-t from-gaming-card to-transparent z-10"></div>
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=500" alt="Neon Blitz" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+        </div>
+        <div class="p-6 relative z-20">
+          <span class="text-xs text-gray-500 font-bold uppercase">Strategy</span>
+          <h3 class="text-xl font-bold mt-1 group-hover:text-gaming-neon transition-colors">Neon Blitz</h3>
+          <div class="flex items-center justify-between mt-6">
+            <div class="flex flex-col">
+              <span class="text-[10px] text-gray-500 uppercase font-bold leading-none">Price</span>
+              <span class="text-lg font-black text-white italic">$29.99</span>
+            </div>
+            <button onclick="openModal('$29.99')" class="bg-white/10 hover:bg-gaming-neon hover:text-black p-3 rounded-xl transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="group bg-gaming-card border border-white/5 rounded-2xl overflow-hidden hover:border-gaming-neon/50 transition-all duration-300">
+        <div class="relative h-48 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-t from-gaming-card to-transparent z-10"></div>
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=500" alt="Alpha Strike" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+        </div>
+        <div class="p-6 relative z-20">
+          <span class="text-xs text-gray-500 font-bold uppercase">Battle Royale</span>
+          <h3 class="text-xl font-bold mt-1 group-hover:text-gaming-neon transition-colors">Alpha Strike</h3>
+          <div class="flex items-center justify-between mt-6">
+            <div class="flex flex-col">
+              <span class="text-[10px] text-gray-500 uppercase font-bold leading-none">Price</span>
+              <span class="text-lg font-black text-white italic">$39.99</span>
+            </div>
+            <button onclick="openModal('$39.99')" class="bg-white/10 hover:bg-gaming-neon hover:text-black p-3 rounded-xl transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL CHECKOUT -->
+  <div id="buyModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center px-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal()"></div>
+    <div class="bg-gaming-card border border-gaming-neon/30 w-full max-w-md rounded-3xl p-8 relative z-10 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+      <h3 class="text-2xl font-black uppercase italic mb-2 tracking-tighter">Confirm <span class="text-gaming-neon">Purchase</span></h3>
+      <p class="text-gray-400 text-sm mb-6 leading-relaxed">Apakah kamu yakin ingin membeli item ini menggunakan saldo USD kamu?</p>
+      <div class="bg-black/30 rounded-2xl p-5 mb-6 border border-white/5 text-sm">
+        <div class="flex justify-between mb-3 items-center">
+          <span class="text-gray-500 uppercase font-bold text-[10px] tracking-widest">Your Balance</span>
+          <span class="text-trading-green font-bold text-base">$150.00</span>
+        </div>
+        <div class="flex justify-between items-center pt-3 border-t border-white/5">
+          <span class="text-gray-500 uppercase font-bold text-[10px] tracking-widest">Item Price</span>
+          <span id="modalItemPrice" class="font-bold text-white text-base">$0.00</span>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="closeModal()" class="flex-1 bg-white/5 hover:bg-white/10 py-4 rounded-xl font-bold transition-all border border-white/5 uppercase text-xs tracking-widest">Cancel</button>
+        <button onclick="confirmPayment()" class="flex-1 bg-gaming-neon text-black font-black py-4 rounded-xl shadow-[0_0_25px_rgba(0,208,255,0.4)] hover:scale-[1.02] transition-all uppercase text-xs tracking-widest">Confirm Pay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="bg-gaming-card border-t border-white/5 pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <div class="col-span-1 md:col-span-2">
+          <div class="flex items-center space-x-2 mb-6">
+            <div class="w-8 h-8 bg-gaming-neon rounded flex items-center justify-center">
+              <span class="text-black font-black text-sm">GS</span>
+            </div>
+            <span class="text-xl font-black italic tracking-tighter uppercase">Game<span class="text-gaming-neon">Store</span></span>
+          </div>
+          <p class="text-gray-500 text-sm max-w-sm leading-relaxed">
+            Platform distribusi game digital terpercaya dengan sistem pembayaran satu arah yang aman dan transparan.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold uppercase text-xs tracking-widest mb-6 text-gray-300">Quick Links</h4>
+          <ul class="space-y-4 text-sm text-gray-500 font-medium">
+            <li><a href="all-games.html" class="hover:text-gaming-neon transition">Browse Store</a></li>
+            <li><a href="admin.html" class="hover:text-gaming-neon transition">Admin Analytics</a></li>
+            <li><a href="community.html" class="hover:text-gaming-neon transition">Community Hub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold uppercase text-xs tracking-widest mb-6 text-gray-300">Support</h4>
+          <ul class="space-y-4 text-sm text-gray-500 font-medium">
+            <li><a href="#" class="hover:text-gaming-neon transition">Help Center</a></li>
+            <li><a href="#" class="hover:text-gaming-neon transition">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-gaming-neon transition">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-[10px] text-gray-600 uppercase font-bold tracking-widest">
+          &copy; 2026 GameStore Project - Developed by Aditya S.
+        </p>
+        <div class="flex space-x-6 italic text-[10px] text-gray-500 font-bold uppercase tracking-tighter">
+          <span>UNESA Vokasi</span>
+          <span>Manajemen Informatika</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function openModal(price) {
+      document.getElementById('modalItemPrice').innerText = price;
+      document.getElementById('buyModal').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('buyModal').classList.add('hidden');
+    }
+    function confirmPayment() {
+      closeModal();
+      const toast = document.getElementById('successToast');
+      toast.classList.remove('translate-x-[150%]');
+      setTimeout(() => {
+        toast.classList.add('translate-x-[150%]');
+      }, 4000);
+    }
+    function scrollToCatalog() {
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

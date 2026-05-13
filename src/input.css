@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+/* Menggunakan tanda bintang (*) agar Tailwind membaca semua file HTML di root */
+@source "../*.html";
+
+@theme {
+  --color-gaming-dark: #0b0e11;
+  --color-gaming-card: #151921;
+  --color-gaming-neon: #00d1ff;
+  --color-trading-green: #00ff85;
+  
+  --font-gaming: "Rajdhani", sans-serif;
+}
